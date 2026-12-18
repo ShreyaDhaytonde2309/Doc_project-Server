@@ -3,10 +3,15 @@ import "dotenv/config";
 import { validateEnv } from "./src/lib/validateEnv";
 validateEnv();
 
+import cookieParser from "cookie-parser";
 import express from "express";
+
+import { seedDefaultUsers } from "./src/lib/db";
 
 import corsMiddleware from "./src/middleware/cors";
 import errorHandler from "./src/middleware/errorHandler";
+
+import authRoute from "./src/routes/auth.route";
 
 process.on("uncaughtException", (error) => {
   console.error("Uncaught exception:", error);
@@ -16,12 +21,17 @@ process.on("unhandledRejection", (reason) => {
   console.error("Unhandled promise rejection:", reason);
 });
 
+seedDefaultUsers();
+
 const app = express();
 
 const PORT = process.env.PORT;
 
 app.use(corsMiddleware);
 app.use(express.json());
+app.use(cookieParser());
+
+app.use("/api/auth", authRoute);
 
 app.get("/", (req, res) => {
   res.json({
