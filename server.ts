@@ -8,10 +8,12 @@ import express from "express";
 
 import { seedDefaultUsers } from "./src/lib/db";
 
+import { requireAdmin, requireAuth } from "./src/middleware/auth";
 import corsMiddleware from "./src/middleware/cors";
 import errorHandler from "./src/middleware/errorHandler";
 
 import authRoute from "./src/routes/auth.route";
+import ingestRoute from "./src/routes/ingest.route";
 
 process.on("uncaughtException", (error) => {
   console.error("Uncaught exception:", error);
@@ -32,6 +34,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use("/api/auth", authRoute);
+app.use("/api/ingest", requireAuth, requireAdmin, ingestRoute);
 
 app.get("/", (req, res) => {
   res.json({
