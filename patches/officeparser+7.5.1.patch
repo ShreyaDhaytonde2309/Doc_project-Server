@@ -1,0 +1,13 @@
+diff --git a/node_modules/officeparser/dist/utils/ocrUtils.js b/node_modules/officeparser/dist/utils/ocrUtils.js
+index b92a03a..d6b3327 100644
+--- a/node_modules/officeparser/dist/utils/ocrUtils.js
++++ b/node_modules/officeparser/dist/utils/ocrUtils.js
+@@ -233,7 +233,7 @@ class OcrSchedulerManager {
+         let managed = null;
+         try {
+             const { createWorker } = await import('tesseract.js');
+-            const options = { logger: () => { } };
++            const options = { logger: () => { }, errorHandler: () => { } };
+             if (job.config.workerPath)
+                 options.workerPath = job.config.workerPath;
+             if (job.config.corePath)

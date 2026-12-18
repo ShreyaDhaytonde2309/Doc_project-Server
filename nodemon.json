@@ -1,0 +1,3 @@
+{
+  "ignore": ["storage/*", "tmp-uploads/*", "data/*", "chroma_dump.json"]
+}

@@ -1,0 +1,16 @@
+export const MAX_UPLOAD_SIZE_BYTES = 25 * 1024 * 1024;
+export const MAX_UPLOAD_SIZE_LABEL = "25MB";
+export const MAX_QUESTION_LENGTH = 2000;
+export const MAX_CONCURRENT_INGESTIONS = 2;
+export const MAX_BATCH_FILES = 10;
+export const EMBEDDING_BATCH_SIZE = 100;
+export const MODERATION_BATCH_SIZE = 32;
+export const PER_DOCUMENT_RESULTS = 4;
+export const TOP_K_RESULTS = 8;
+export const VECTOR_STORE_BATCH_SIZE = 500;
+export const CHUNK_SIZE = 1000;
+export const CHUNK_OVERLAP = 150;
+export const OCR_WORKER_LOAD_TIMEOUT_MS = 20_000;
+export const OCR_RECOGNITION_TIMEOUT_MS = 15_000;
+export const LOGIN_RATE_LIMIT_MAX_ATTEMPTS = 5;
+export const LOGIN_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
