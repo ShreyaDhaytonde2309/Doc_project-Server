@@ -10,4 +10,5 @@ export async function processDocument(filePath: string, extension: string): Prom
 
 export { extractDocument } from "./extraction";
 export { chunkStructuredContent } from "./chunking";
+export { askQuestion } from "./rag";
 export { storeChunks, deleteDocumentChunks, searchChunks } from "./vectorstore";

@@ -15,6 +15,7 @@ import errorHandler from "./src/middleware/errorHandler";
 import authRoute from "./src/routes/auth.route";
 import documentsRoute from "./src/routes/documents.route";
 import ingestRoute from "./src/routes/ingest.route";
+import queryRoute from "./src/routes/query.route";
 
 process.on("uncaughtException", (error) => {
   console.error("Uncaught exception:", error);
@@ -36,6 +37,7 @@ app.use(cookieParser());
 
 app.use("/api/auth", authRoute);
 app.use("/api/documents", requireAuth, documentsRoute);
+app.use("/api/query", requireAuth, queryRoute);
 app.use("/api/ingest", requireAuth, requireAdmin, ingestRoute);
 
 app.get("/", (req, res) => {
